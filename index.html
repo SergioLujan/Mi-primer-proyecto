@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Nombre — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #12121a;
+    --surface: #1b1b26;
+    --surface-2: #24242f;
+    --text: #eae8f2;
+    --text-dim: #9b98ab;
+    --accent: #ffb454;
+    --accent-dim: #8a6a3a;
+    --violet: #7c7cf0;
+    --border: #2e2e3d;
+  }
+
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  a{ color: var(--accent); text-decoration: none; }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before{
+    content: "";
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(255,180,84,0.10), transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--violet);
+    letter-spacing: 0.08em;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .eyebrow::before{
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--violet);
+    box-shadow: 0 0 12px var(--violet);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%, 100%{ opacity: 1; }
+    50%{ opacity: 0.35; }
+  }
+
+  h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.6rem, 8vw, 4.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+  }
+
+  h1 span{
+    color: var(--accent);
+  }
+
+  .hero-sub{
+    margin-top: 22px;
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 46ch;
+  }
+
+  .scroll-hint{
+    position: absolute;
+    bottom: 36px;
+    left: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .scroll-hint .line{
+    width: 28px;
+    height: 1px;
+    background: var(--text-dim);
+    animation: grow 1.8s ease-in-out infinite;
+    transform-origin: left;
+  }
+
+  @keyframes grow{
+    0%, 100%{ transform: scaleX(0.4); }
+    50%{ transform: scaleX(1); }
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{
+    padding: 90px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .label{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+
+  /* ---------- GUSTOS ---------- */
+  .gustos-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .gusto-card{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .gusto-card:hover{
+    border-color: var(--accent-dim);
+    transform: translateY(-2px);
+  }
+
+  .gusto-card .icon{
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .gusto-card h3{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .gusto-card p{
+    font-size: 0.9rem;
+    color: var(--text-dim);
+  }
+
+  /* ---------- SALUDO / TERMINAL ---------- */
+  .terminal{
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.6);
+  }
+
+  .terminal-bar{
+    background: var(--surface-2);
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot{
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+  .dot.r{ background: #ff5f57; }
+  .dot.y{ background: #febc2e; }
+  .dot.g{ background: #28c840; }
+
+  .terminal-body{
+    padding: 28px 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+    color: var(--text);
+  }
+
+  .terminal-body .prompt{
+    color: var(--violet);
+  }
+
+  .terminal-body .out{
+    color: var(--text-dim);
+    margin: 6px 0 18px;
+  }
+
+  .cursor{
+    display: inline-block;
+    width: 8px;
+    height: 1em;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes blink{
+    50%{ opacity: 0; }
+  }
+
+  footer{
+    padding: 40px 0 60px;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* focus visibility */
+  a:focus-visible, .gusto-card:focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">DISPONIBLE PARA NUEVOS PROYECTOS</div>
+      <h1>Hola, soy <span>Tu Nombre</span>.</h1>
+      <p class="hero-sub">
+        Bienvenido a mi rincón en internet. Aquí comparto quién soy, qué me apasiona y cómo puedes contactarme.
+      </p>
+    </div>
+    <div class="scroll-hint"><span class="line"></span> scroll</div>
+  </section>
+
+  <section id="gustos">
+    <div class="wrap">
+      <div class="label">Sección 01</div>
+      <h2>Cosas que me gustan</h2>
+      <div class="gustos-grid">
+        <div class="gusto-card">
+          <span class="icon">🎧</span>
+          <h3>Música</h3>
+          <p>Descubrir artistas nuevos y armar playlists interminables.</p>
+        </div>
+        <div class="gusto-card">
+          <span class="icon">📚</span>
+          <h3>Lectura</h3>
+          <p>Novelas de ciencia ficción y libros de divulgación.</p>
+        </div>
+        <div class="gusto-card">
+          <span class="icon">💻</span>
+          <h3>Programar</h3>
+          <p>Construir cosas pequeñas que resuelven problemas reales.</p>
+        </div>
+        <div class="gusto-card">
+          <span class="icon">🌱</span>
+          <h3>Naturaleza</h3>
+          <p>Caminatas, plantas en casa y desconectar un rato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="saludo">
+    <div class="wrap">
+      <div class="label">Sección 02</div>
+      <h2>Un saludo</h2>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot r"></span>
+          <span class="dot y"></span>
+          <span class="dot g"></span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="prompt">visitante@portafolio</span> ~ % ./saludar.sh</div>
+          <div class="out">
+            ¡Gracias por pasarte por aquí! Si quieres platicar, colaborar en algo
+            o simplemente saludar, no dudes en escribirme. Estoy abierto a nuevas
+            ideas y proyectos.
+          </div>
+          <div><span class="prompt">visitante@portafolio</span> ~ % <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    hecho con cariño — © 2026 Tu Nombre
+  </footer>
+
+</body>
+</html>
